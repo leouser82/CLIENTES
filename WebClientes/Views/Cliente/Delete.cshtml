@@ -1,0 +1,154 @@
+@model WebClientes.Models.Cliente
+
+@{
+    ViewBag.Title = "Eliminar Cliente";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-8 col-md-offset-2">
+            @if (!string.IsNullOrEmpty(ViewBag.ErrorMessage))
+            {
+                <div class="alert alert-danger alert-dismissible" role="alert">
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <strong>Error!</strong> @ViewBag.ErrorMessage
+                </div>
+            }
+
+            @if (Model != null)
+            {
+                <div class="panel panel-danger">
+                    <div class="panel-heading">
+                        <h3 class="panel-title">
+                            <i class="fa fa-trash"></i> Confirmar Eliminación
+                        </h3>
+                    </div>
+                    
+                    <div class="panel-body">
+                        <div class="alert alert-warning">
+                            <h4><i class="fa fa-warning"></i> ¡Atención!</h4>
+                            <p><strong>¿Está seguro que desea eliminar este cliente?</strong></p>
+                            <p>Esta acción no se puede deshacer. El cliente será marcado como inactivo en el sistema.</p>
+                        </div>
+
+                        <div class="well">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <h4 class="text-danger">
+                                        <i class="fa fa-user"></i> @Model.NombreCompleto
+                                        <small class="pull-right">ID: @Model.Id</small>
+                                    </h4>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <table class="table table-borderless">
+                                        <tr>
+                                            <td><strong>DNI:</strong></td>
+                                            <td><span class="label label-info">@Model.DNI</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Email:</strong></td>
+                                            <td>
+                                                @if (!string.IsNullOrEmpty(Model.Email))
+                                                {
+                                                    <span>@Model.Email</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">No especificado</span>
+                                                }
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                                <div class="col-md-6">
+                                    <table class="table table-borderless">
+                                        <tr>
+                                            <td><strong>Teléfono:</strong></td>
+                                            <td>
+                                                @if (!string.IsNullOrEmpty(Model.Telefono))
+                                                {
+                                                    <span>@Model.Telefono</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">No especificado</span>
+                                                }
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Fecha Creación:</strong></td>
+                                            <td>
+                                                <small>@Model.FechaCreacion.ToString("dd/MM/yyyy HH:mm")</small>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+
+                            @if (!string.IsNullOrEmpty(Model.Direccion))
+                            {
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <strong>Dirección:</strong> @Model.Direccion
+                                    </div>
+                                </div>
+                            }
+                        </div>
+
+                        @using (Html.BeginForm("Delete", "Cliente", FormMethod.Post, new { @class = "form-inline" }))
+                        {
+                            @Html.AntiForgeryToken()
+                            
+                            <div class="text-center">
+                                <div class="btn-group btn-group-lg" role="group">
+                                    <button type="submit" class="btn btn-danger" onclick="return confirm('¿Está completamente seguro que desea eliminar este cliente?');">
+                                        <i class="fa fa-trash"></i> Sí, Eliminar Cliente
+                                    </button>
+                                    @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-default btn-lg" })
+                                </div>
+                            </div>
+                        }
+                    </div>
+                    
+                    <div class="panel-footer">
+                        <div class="row">
+                            <div class="col-md-6">
+                                @Html.ActionLink("Ver Detalles", "Details", new { id = Model.Id }, new { @class = "btn btn-info" })
+                                @Html.ActionLink("Editar", "Edit", new { id = Model.Id }, new { @class = "btn btn-warning" })
+                            </div>
+                            <div class="col-md-6 text-right">
+                                @Html.ActionLink("Volver a la Lista", "Index", null, new { @class = "btn btn-default" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-warning text-center">
+                    <h4><i class="fa fa-exclamation-triangle"></i> Cliente no encontrado</h4>
+                    <p>No se pudo cargar la información del cliente solicitado.</p>
+                    @Html.ActionLink("Volver a la Lista", "Index", null, new { @class = "btn btn-default" })
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // Auto-hide alerts after 5 seconds
+            window.setTimeout(function() {
+                $(".alert-danger").fadeTo(500, 0).slideUp(500, function(){
+                    $(this).remove(); 
+                });
+            }, 5000);
+        });
+    </script>
+} 

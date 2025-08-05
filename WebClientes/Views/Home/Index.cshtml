@@ -1,0 +1,148 @@
+﻿@{
+    ViewBag.Title = "Página Principal";
+}
+
+<div class="jumbotron">
+    <div class="container">
+        <h1 class="display-3">
+            <i class="fa fa-users"></i> Sistema de Gestión de Clientes
+        </h1>
+        <p class="lead">
+            Bienvenido al sistema integral de gestión de clientes. Administre de forma eficiente 
+            toda la información de sus clientes con una interfaz moderna y fácil de usar.
+        </p>
+        <hr class="my-4">
+        <p>
+            Este sistema utiliza una arquitectura moderna con ASP.NET MVC como frontend 
+            y una API REST con capas de negocio y datos para el backend.
+        </p>
+        <div class="text-center">
+            @Html.ActionLink("Gestionar Clientes", "Index", "Cliente", null, 
+                new { @class = "btn btn-primary btn-lg", @role = "button" })
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h3 class="panel-title">
+                        <i class="fa fa-list"></i> Listar Clientes
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    <p>Visualice y administre todos los clientes registrados en el sistema con una interfaz clara y ordenada.</p>
+                    <ul class="list-unstyled">
+                        <li><i class="fa fa-check"></i> Vista de tabla responsive</li>
+                        <li><i class="fa fa-check"></i> Búsqueda y filtrado</li>
+                        <li><i class="fa fa-check"></i> Acciones rápidas</li>
+                    </ul>
+                </div>
+                <div class="panel-footer">
+                    @Html.ActionLink("Ver Lista", "Index", "Cliente", null, 
+                        new { @class = "btn btn-info btn-block" })
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h3 class="panel-title">
+                        <i class="fa fa-plus"></i> Agregar Cliente
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    <p>Registre nuevos clientes de forma rápida y sencilla con validación automática de datos.</p>
+                    <ul class="list-unstyled">
+                        <li><i class="fa fa-check"></i> Formulario intuitivo</li>
+                        <li><i class="fa fa-check"></i> Validación en tiempo real</li>
+                        <li><i class="fa fa-check"></i> Control de duplicados</li>
+                    </ul>
+                </div>
+                <div class="panel-footer">
+                    @Html.ActionLink("Nuevo Cliente", "Create", "Cliente", null, 
+                        new { @class = "btn btn-success btn-block" })
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h3 class="panel-title">
+                        <i class="fa fa-cogs"></i> Funcionalidades
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    <p>El sistema incluye todas las operaciones CRUD necesarias para una gestión completa.</p>
+                    <ul class="list-unstyled">
+                        <li><i class="fa fa-check"></i> Crear clientes</li>
+                        <li><i class="fa fa-check"></i> Editar información</li>
+                        <li><i class="fa fa-check"></i> Eliminar registros</li>
+                        <li><i class="fa fa-check"></i> Ver detalles completos</li>
+                    </ul>
+                </div>
+                <div class="panel-footer">
+                    <span class="text-muted"><i class="fa fa-info-circle"></i> Arquitectura en capas</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row" style="margin-top: 30px;">
+        <div class="col-md-12">
+            <div class="alert alert-info">
+                <h4><i class="fa fa-info-circle"></i> Arquitectura del Sistema</h4>
+                <div class="row">
+                    <div class="col-md-3 text-center">
+                        <h5><i class="fa fa-desktop"></i> Frontend MVC</h5>
+                        <p>ASP.NET MVC con vistas responsive usando Bootstrap</p>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <h5><i class="fa fa-exchange"></i> API REST</h5>
+                        <p>Web API con endpoints para operaciones CRUD</p>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <h5><i class="fa fa-cog"></i> Capa de Negocio</h5>
+                        <p>Servicios con validaciones y lógica empresarial</p>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <h5><i class="fa fa-database"></i> Capa de Datos</h5>
+                        <p>Entity Framework Core con SQL Server LocalDB</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .jumbotron {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        margin-bottom: 30px;
+    }
+    
+    .panel {
+        transition: all 0.3s ease;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+    
+    .panel:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    
+    .panel-heading {
+        background: #f8f9fa;
+        border-bottom: 1px solid #dee2e6;
+    }
+    
+    .fa {
+        margin-right: 8px;
+    }
+</style>

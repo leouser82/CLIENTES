@@ -1,0 +1,186 @@
+@model WebClientes.Models.Cliente
+
+@{
+    ViewBag.Title = "Detalles del Cliente";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-8 col-md-offset-2">
+            @if (!string.IsNullOrEmpty(ViewBag.ErrorMessage))
+            {
+                <div class="alert alert-danger alert-dismissible" role="alert">
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <strong>Error!</strong> @ViewBag.ErrorMessage
+                </div>
+            }
+
+            @if (Model != null)
+            {
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <h3 class="panel-title">
+                            <i class="fa fa-user"></i> Detalles del Cliente
+                            <span class="label label-info pull-right">ID: @Model.Id</span>
+                        </h3>
+                    </div>
+                    
+                    <div class="panel-body">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="well well-sm">
+                                    <h3 class="text-primary">
+                                        <i class="fa fa-user-circle"></i> @Model.NombreCompleto
+                                    </h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h4>Información Personal</h4>
+                                <table class="table table-borderless">
+                                    <tr>
+                                        <td><strong>Nombre:</strong></td>
+                                        <td>@Model.Nombre</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Apellido:</strong></td>
+                                        <td>@Model.Apellido</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>DNI:</strong></td>
+                                        <td><span class="label label-info">@Model.DNI</span></td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div class="col-md-6">
+                                <h4>Información de Contacto</h4>
+                                <table class="table table-borderless">
+                                    <tr>
+                                        <td><strong>Email:</strong></td>
+                                        <td>
+                                            @if (!string.IsNullOrEmpty(Model.Email))
+                                            {
+                                                <a href="mailto:@Model.Email">
+                                                    <i class="fa fa-envelope"></i> @Model.Email
+                                                </a>
+                                            }
+                                            else
+                                            {
+                                                <span class="text-muted">No especificado</span>
+                                            }
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Teléfono:</strong></td>
+                                        <td>
+                                            @if (!string.IsNullOrEmpty(Model.Telefono))
+                                            {
+                                                <i class="fa fa-phone"></i>
+                                                <span>@Model.Telefono</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="text-muted">No especificado</span>
+                                            }
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Dirección:</strong></td>
+                                        <td>
+                                            @if (!string.IsNullOrEmpty(Model.Direccion))
+                                            {
+                                                <i class="fa fa-map-marker"></i>
+                                                <span>@Model.Direccion</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="text-muted">No especificada</span>
+                                            }
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <hr />
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <h4>Información del Sistema</h4>
+                                <table class="table table-borderless">
+                                    <tr>
+                                        <td><strong>Fecha de Creación:</strong></td>
+                                        <td>
+                                            <i class="fa fa-calendar"></i>
+                                            @Model.FechaCreacion.ToString("dddd, dd 'de' MMMM 'de' yyyy 'a las' HH:mm:ss", new System.Globalization.CultureInfo("es-ES"))
+                                        </td>
+                                    </tr>
+                                    @if (Model.FechaModificacion.HasValue)
+                                    {
+                                        <tr>
+                                            <td><strong>Última Modificación:</strong></td>
+                                            <td>
+                                                <i class="fa fa-clock-o"></i>
+                                                @Model.FechaModificacion.Value.ToString("dddd, dd 'de' MMMM 'de' yyyy 'a las' HH:mm:ss", new System.Globalization.CultureInfo("es-ES"))
+                                            </td>
+                                        </tr>
+                                    }
+                                    <tr>
+                                        <td><strong>Estado:</strong></td>
+                                        <td>
+                                            @if (Model.Activo)
+                                            {
+                                                <span class="label label-success">
+                                                    <i class="fa fa-check"></i> Activo
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span class="label label-danger">
+                                                    <i class="fa fa-times"></i> Inactivo
+                                                </span>
+                                            }
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="panel-footer">
+                        <div class="btn-group" role="group">
+                            @Html.ActionLink("Editar", "Edit", new { id = Model.Id }, new { @class = "btn btn-warning" })
+                            @Html.ActionLink("Eliminar", "Delete", new { id = Model.Id }, new { @class = "btn btn-danger" })
+                            @Html.ActionLink("Volver a la Lista", "Index", null, new { @class = "btn btn-default" })
+                        </div>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-warning text-center">
+                    <h4><i class="fa fa-exclamation-triangle"></i> Cliente no encontrado</h4>
+                    <p>No se pudo cargar la información del cliente solicitado.</p>
+                    @Html.ActionLink("Volver a la Lista", "Index", null, new { @class = "btn btn-default" })
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // Auto-hide alerts after 5 seconds
+            window.setTimeout(function() {
+                $(".alert").fadeTo(500, 0).slideUp(500, function(){
+                    $(this).remove(); 
+                });
+            }, 5000);
+        });
+    </script>
+} 
