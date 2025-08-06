@@ -5176,11 +5176,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\CLIENTES\\CLIENTES\\ClientesAPI\\ClientesAPI.csproj",
+      "projectUniqueName": "C:\\CLIENTES_1\\ClientesAPI\\ClientesAPI.csproj",
       "projectName": "ClientesAPI",
-      "projectPath": "C:\\CLIENTES\\CLIENTES\\ClientesAPI\\ClientesAPI.csproj",
+      "projectPath": "C:\\CLIENTES_1\\ClientesAPI\\ClientesAPI.csproj",
       "packagesPath": "C:\\Users\\leoja\\.nuget\\packages\\",
-      "outputPath": "C:\\CLIENTES\\CLIENTES\\ClientesAPI\\obj\\",
+      "outputPath": "C:\\CLIENTES_1\\ClientesAPI\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\leoja\\AppData\\Roaming\\NuGet\\NuGet.Config",
